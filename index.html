@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
@@ -725,7 +724,7 @@ let g=/ребен|детск|молочн|сын|доч|малыш/.test(s)?8:ur
 let d=groups[g][1],doc=docs[d]
 $('result').innerHTML='<div class="box">'+(severe?'<h3>Возможна экстренная ситуация</h3><p>При затруднении дыхания или глотания, выраженном отёке или сильном кровотечении звоните 112. Не ждите онлайн-записи.</p>':`<h3>${doc[1]} · ${doc[0]}</h3><p>${urgent?'Обратитесь в неотложную стоматологию сейчас. Не ждите планового приёма. ':''}${['Начните с осмотра. Врач уточнит жалобы и составит план обследования.','Врач проверит зуб и пломбы, при необходимости сделает снимок и обсудит восстановление.','Врач проверит состояние эмали и дёсен и подберёт подходящую процедуру.','Врач оценит смыкание зубов и обсудит варианты коррекции.','Хирург проведёт осмотр и определит, требуется ли вмешательство.','Врач оценит состояние кости и обсудит варианты замещения зуба.','Врач проверит опору зуба и подберёт способ восстановления.','Врач оценит состояние дёсен и подберёт уход или лечение.','На приёме врач познакомится с ребёнком и бережно осмотрит зубы.'][g]}</p>${urgent?'':'<button class="pill primary" onclick="book('+d+','+g+')">Выбрать время ↗</button>'}` )+'<p style="font-size:13px">Подбор по ключевым словам. Диагноз ставит врач. Если трудно дышать или глотать, звоните 112.</p></div>'
 }
-const online=location.protocol.startsWith('http'),modal=$('modal'),local=()=>JSON.parse(localStorage.yasno||'[]')
+const online=false,modal=$('modal'),local=()=>JSON.parse(localStorage.yasno||'[]')
 let taken=[],d,g,day,h,edit,week,mode
 const now=()=>new Date(Date.now()+18000000),date=i=>new Date(+now()+86400000*i).toISOString().slice(0,10),fmt=(s,opt={day:'numeric',month:'long'})=>new Date(s+'T12:00Z').toLocaleDateString('ru',{...opt,timeZone:'UTC'}),hour=i=>String(+i+9).padStart(2,'0')+':00',slot=i=>[d,day,i].join('_')
 function slotStatus(i){return day===date(0)&&i+9<=now().getUTCHours()?'Прошло':local().some(t=>t.key===slot(i))?'Ваш талон':(+day.slice(-2)*7+d*3+i*5)%11<3||taken.includes(slot(i))?'Занято':''}
@@ -748,7 +747,7 @@ show(edit?'Перенос записи':'Запись на приём',`<p>Пе�
 <div class="split" style="margin:14px 0"><button class="circle soft" aria-label="Предыдущая неделя" ${!week?'disabled':''} onclick="week-=7;day=date(week);h=-1;render()">‹</button><b>${fmt(day,{month:'long',day:'numeric',year:'numeric'})}</b><button aria-label="Следующая неделя" class="circle soft" ${week===21?'disabled':''} onclick="week+=7;day=date(week);h=-1;render()">›</button></div>
 <div class="days">${Array.from({length:7},(_,i)=>`<button class="${day==date(i+week)?'on':''}" onclick="day=date(week+${i});h=-1;render()">${date(i+week).slice(-2)}<small>${fmt(date(i+week),{weekday:'short'})}</small></button>`).join('')}</div>
 <p>Выберите время</p><div class="times" id="times"></div>
-<button id="next" class="primary pill" onclick="confirmSlot()">Продолжить <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><p>Демозапись · ${online?'Общее расписание':'Только на этом устройстве'} · Часть талонов занята для примера.</p>`,'book');refresh()
+<button id="next" class="primary pill" onclick="confirmSlot()">Продолжить <svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><p>Демозапись · ${online?'Общее расписание':'Только в этом браузере'} · Часть талонов занята для примера.</p>`,'book');refresh()
 }
 function refresh(){
  if(h>=0&&slotStatus(h))h=-1
@@ -889,4 +888,3 @@ a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/plain;charset=utf
 })()</script>
 </body>
 </html>
-100 %
